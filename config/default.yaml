@@ -1,0 +1,36 @@
+# Default DPO Preference Alignment Configuration
+# Mirrors LLaMA-Factory's DPO training setup
+
+### Model
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+trust_remote_code: true
+
+### Method
+stage: dpo
+finetuning_type: lora
+lora_rank: 8
+lora_target: all
+pref_beta: 0.1
+pref_loss: sigmoid            # choices: sigmoid, hinge, ipo, orpo, simpo
+
+### Dataset
+dataset: data/dpo_en_demo.json
+dataset_format: sharegpt
+cutoff_len: 2048
+max_samples: 0                # 0 = use all samples
+
+### Output
+output_dir: saves/dpo
+logging_steps: 10
+save_steps: 500
+
+### Training
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-6
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+seed: 42
+report_to: none               # choices: none, wandb, tensorboard
